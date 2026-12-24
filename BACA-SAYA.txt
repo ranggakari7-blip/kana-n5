@@ -1,0 +1,40 @@
+KANA UNTUK N5 - PAKET APLIKASI (PWA)
+
+Isi paket:
+  index.html, manifest.webmanifest, sw.js, ikon (4 file png)
+Semua file harus ada di folder yang sama.
+
+A. TARUH DI INTERNET (GitHub Pages, gratis, sekali saja)
+1. Buka github.com, masuk atau daftar akun gratis.
+2. Ketuk tanda + (pojok atas) lalu "New repository".
+   Nama: kana-n5. Pilih Public. Ketuk "Create repository".
+3. Ketuk "uploading an existing file".
+4. Ekstrak zip ini dulu, lalu seret SEMUA file ke halaman itu
+   (di HP: ketuk "choose your files", pilih semua file).
+   Ketuk "Commit changes".
+5. Buka Settings > Pages. Pada "Branch" pilih main dan folder /(root).
+   Ketuk Save.
+6. Tunggu 1 sampai 2 menit. Alamatnya:
+   https://NAMA-AKUN-ANDA.github.io/kana-n5/
+
+B. PASANG DI HP
+iPhone: buka alamat itu di SAFARI (bukan di WhatsApp).
+        Ketuk ikon Bagikan > "Tambah ke Layar Utama" > Tambah.
+Android: buka di Chrome. Ketuk titik tiga > "Pasang aplikasi"
+        (atau "Tambahkan ke layar utama").
+Setelah itu buka lewat ikon di layar utama. Pertama kali butuh internet,
+sesudahnya bisa dipakai tanpa internet.
+
+C. PROGRES
+- Progres tersimpan di HP itu sendiri (penyimpanan aplikasi).
+- Jangan hapus aplikasi dan jangan "hapus data situs" kalau mau progres aman.
+- Cadangan: Beranda > "Salin kode cadangan". Simpan kodenya di catatan.
+  Untuk memulihkan (HP baru atau setelah terhapus): "Pulihkan dari kode".
+- Sinkron akun otomatis tidak ada di versi ini. Pakai kode cadangan.
+
+D. KALAU ADA PEMBARUAN
+Unggah ulang index.html ke repositori yang sama. Tutup aplikasi lalu buka
+dua kali agar versi baru terpasang.
+
+Catatan: font memakai Google Fonts, jadi tampilan terbaik butuh internet
+saat pertama kali dibuka. Suara dan musik sudah tertanam di index.html.

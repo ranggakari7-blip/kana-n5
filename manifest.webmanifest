@@ -1,0 +1,17 @@
+{
+  "name": "Kana untuk N5",
+  "short_name": "Kana N5",
+  "description": "Belajar kana dan materi JLPT N5 dalam bahasa Indonesia",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070506",
+  "theme_color": "#070506",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
