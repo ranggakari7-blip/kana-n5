@@ -26,7 +26,7 @@
   color-scheme:dark;
   --bg:#070506; --bg2:#0B0809; --surface:rgba(16,11,12,.74); --solid:#110C0D; --raise:#1A1213;
   --ink:#F7F1EA; --muted:#ADA3A5; --line:rgba(255,255,255,.12); --grid:#4A3E41;
-  --red:#E0182D; --red-hi:#FF4A5C; --red-text:#FF6173; --red-deep:#2C0A11; --good:#58C79B;
+  --red:#D0142A; --red-hi:#FF4A5C; --red-text:#FF6173; --red-deep:#2C0A11; --good:#58C79B;
   --c0:#6B1522; --c12:#4D3A1F; --c3:#1F4A38; --c4:#2F8060;
   --f-display:"Figtree","M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -315,6 +315,42 @@ a.mc:hover{border-color:var(--red-hi)}a.mc:active{transform:scale(.99)}
 #sv{display:grid;gap:.7rem}
 #sv textarea{width:100%;box-sizing:border-box;font:500 .85rem ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:.6rem .8rem;resize:vertical}
 #sv textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ---- perbaikan tinjauan UI ---- */
+.btn,.go,.fcsel select,#sv-copy,#sv-restore,#pl-start{min-height:2.75rem}.tkb .btn{min-height:2.75rem}
+
+.dock{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:row;gap:.4rem;right:max(10px,env(safe-area-inset-right,0px))}
+.dock button{width:2.75rem;height:2.75rem}
+.back{padding-right:7rem}
+.back a{display:inline-flex;align-items:center;min-height:2.75rem}
+header.top{padding-top:3.4rem}
+.seg button,#pl-h button{min-height:2.75rem}
+select{min-height:2.75rem}
+.card li a{display:inline-block;padding:.5rem 0}
+.tk input{width:1.35rem;height:1.35rem;flex:none}
+.tk{min-height:2.75rem}
+.bnav a{font-size:.8rem}
+.fcsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem .9rem;align-items:center;margin:.4rem 0}
+.fcsel .row{display:contents}
+.fcsel select{width:100%}
+.grades .btn:disabled{opacity:.85;color:var(--muted);border-style:dashed}
+.day{padding:0}
+.day>summary{list-style:none;cursor:pointer;display:grid;gap:.15rem;position:relative;padding:1rem 3.2rem 1rem 1.2rem;min-height:2.75rem}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:"";position:absolute;right:1.2rem;top:50%;width:.6rem;height:.6rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.day[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.day>summary .cnt{font:800 .82rem var(--f-body);color:var(--muted)}
+.day>:not(summary){margin-left:1.2rem;margin-right:1.2rem}.day>:last-child{margin-bottom:1rem}
+details.why{margin:.8rem 0 0}details.why>summary{cursor:pointer;font-weight:800;min-height:2.75rem;display:flex;align-items:center;color:var(--red-text)}
+.hero-copy{grid-column:1}
+#nx{grid-column:1/-1}
+.mentor{grid-column:1/-1;margin:0}
+@media(max-width:760px){.hero-art{order:3}.sun{width:min(56vw,12rem)}.sun-hint{display:none}.hero{gap:1.1rem}}
+@media(min-width:1024px){
+  .bnav{bottom:16px;width:26rem;border-radius:99px;border-bottom:1px solid var(--line);padding-bottom:.35rem}
+  .bnav a{grid-auto-flow:column;gap:.55rem;align-items:center;justify-content:center;min-height:2.75rem}
+  .actbar{bottom:6.2rem}.toast{bottom:8rem}
+}
 </style>
 
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -325,8 +361,9 @@ a.mc:hover{border-color:var(--red-hi)}a.mc:active{transform:scale(.99)}
       <p class="kicker">Modul 1 dari 8 menuju JLPT N5</p>
       <h1>Kana untuk N5</h1>
       <p class="lead">Hiragana dan katakana dari nol, lengkap dengan urutan goresan, kartu hafalan, dan kuis yang menunjukkan huruf mana yang sering tertukar.</p>
-      <p class="mentor">Mentor halaman ini: guru bahasa Jepang senior, 15+ tahun mengajar JLPT N5–N1 untuk pelajar Indonesia dan menyusun soal latihan tingkat N5. Jebakan langganannya: シ/ツ, は yang dibaca "wa", dan っ yang terlupa.</p>
     </div>
+    <div class="card nx" id="nx" aria-live="polite"></div>
+    <p class="mentor">Mentor halaman ini: guru bahasa Jepang senior, 15+ tahun mengajar JLPT N5–N1 untuk pelajar Indonesia dan menyusun soal latihan tingkat N5. Jebakan langganannya: シ/ツ, は yang dibaca "wa", dan っ yang terlupa.</p>
     <div class="hero-art">
       <button class="sun" id="sun" aria-label="Berlatih menulis huruf yang sedang digambar">
         <svg id="sunsvg" viewBox="0 0 109 109" aria-hidden="true"><defs><filter id="inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs><g id="heroG" filter="url(#inkf)"></g></svg>
@@ -357,7 +394,6 @@ a.mc:hover{border-color:var(--red-hi)}a.mc:active{transform:scale(.99)}
 
 <!-- RINGKASAN -->
 <section data-view id="v-ringkasan"><div class="wrap">
-  <div class="card nx" id="nx" aria-live="polite"></div>
   <div class="card" id="sv">
     <h3>Simpan progres</h3>
     <p id="sv-st">Progres tersimpan otomatis di browser ini. Belum ikut ke perangkat lain.</p>
@@ -443,7 +479,7 @@ a.mc:hover{border-color:var(--red-hi)}a.mc:active{transform:scale(.99)}
     </div>
     <p id="pl-sum" style="margin-top:.8rem"></p>
     <div class="bar" aria-hidden="true"><i id="pl-bar"></i></div>
-    <div class="note" style="margin-top:.8rem"><b>Hitungan jujur:</b> 1 bulan dengan 1 sampai 3 jam per hari = sekitar 30 sampai 90 jam. Perkiraan yang beredar untuk N5 dari nol jauh lebih besar: sekitar 250 sampai 450 jam (Wikipedia, bukan angka resmi). Jadi satu bulan penuh kemungkinan hanya cukup untuk kerangka dasar, bukan seluruh N5. Itu bukan kegagalan: jadikan 30 hari ini tahap pertama, lalu lanjutkan sampai tanggal ujian.</div>
+    <details class="why"><summary>Kenapa 30 hari? Hitungan jujur</summary><div class="note" style="margin-top:.4rem"><b>Hitungan jujur:</b> 1 bulan dengan 1 sampai 3 jam per hari = sekitar 30 sampai 90 jam. Perkiraan yang beredar untuk N5 dari nol jauh lebih besar: sekitar 250 sampai 450 jam (Wikipedia, bukan angka resmi). Jadi satu bulan penuh kemungkinan hanya cukup untuk kerangka dasar, bukan seluruh N5. Itu bukan kegagalan: jadikan 30 hari ini tahap pertama, lalu lanjutkan sampai tanggal ujian.</div></details>
     <div class="note" style="margin-top:.6rem"><b>Catatan isi:</b> hari 1 sampai 7 (kana) sudah ada alat lengkapnya di halaman ini. Untuk hari 8 sampai 30, materi dan latihan dibuka dari Peta N5, dengan kosakata dan kanji yang lebih sedikit daripada kebutuhan ujian. Tambahkan kosakata dari buku atau aplikasi.</div>
   </div>
   <div id="pl-list"></div>
@@ -737,9 +773,11 @@ a.mc:hover{border-color:var(--red-hi)}a.mc:active{transform:scale(.99)}
     <h2>Kartu hafalan</h2>
     <p>Ketuk kartu untuk membalik, lalu nilai seberapa mudah huruf itu diingat. Nilai tersebut mengisi matriks ingatan.</p>
   </div>
+  <div class="fcsel">
   <div class="row"><label for="fc-set" class="muted">Set latihan</label><select id="fc-set"></select></div>
   <div class="row" id="fc-modew" hidden><label for="fc-mode" class="muted">Cara</label><select id="fc-mode"><option value="n">Lihat, lalu tebak jawaban</option><option value="r">Lihat jawaban, tebak soalnya</option><option value="d">Dengar bunyi, tebak huruf</option></select></div>
   <div class="row" id="fc-concw"><label for="fc-sel" class="muted">Konsep</label><select id="fc-sel"></select></div>
+  </div>
   <p class="muted" id="fc-count" style="margin:.2rem 0"></p>
   <div id="cardbox"></div>
 </div></section>
@@ -1660,11 +1698,16 @@ function pLoad(){try{var s=JSON.parse(localStorage.getItem(PKEY)||'null');if(s&&
 function pSave(){try{localStorage.setItem(PKEY,JSON.stringify(PS));}catch(e){}}
 var PS=pLoad();
 function pDayNow(){if(!PS.start)return 0;var d=Math.floor((Date.now()-new Date(PS.start+'T00:00:00').getTime())/864e5)+1;return d<1?0:d;}
+var pOpen={};
+function pTarget(now){if(now>=1&&now<=30)return now;var n=pNext();return n?n.d:1;}
+document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('day'))pOpen[+t.getAttribute('data-d')]=t.open;},true);
 function renderPlan(){
   var box=$('#pl-list'),out='',tot=0,dn=0,now=pDayNow();
   PLAN.forEach(function(d,i){
     var n=i+1,wk=n<=7?'Pekan 1: kana':n<=14?'Pekan 2: kalimat dasar':n<=21?'Pekan 3: kata kerja dan kata sifat':'Pekan 4: kanji, tata bahasa, tes';
-    out+='<div class="card day'+(n===now?' now':'')+'"><div class="wk">'+wk+(n===now?' · hari ini':'')+'</div><h3><span class="dn">Hari '+n+'</span> '+d[0]+'</h3>';
+    var dd=0,dt=0;for(var q=1;q<=PS.h;q++){dt++;if(PS.done[n+'-'+q])dd++;}
+    var isOpen=pOpen[n]!==undefined?pOpen[n]:(n===pTarget(now));
+    out+='<details class="card day'+(n===now?' now':'')+'" data-d="'+n+'"'+(isOpen?' open':'')+'><summary><div class="wk">'+wk+(n===now?' · hari ini':'')+'</div><h3><span class="dn">Hari '+n+'</span> '+d[0]+'</h3><span class="cnt">'+dd+' dari '+dt+' tugas selesai</span></summary>';
     for(var k=1;k<=3;k++){
       var key=n+'-'+k,on=k<=PS.h,ck=!!PS.done[key];
       if(on){tot++;if(ck)dn++;}
@@ -1672,7 +1715,7 @@ function renderPlan(){
       out+='<label class="tk'+(on?'':' off')+(ac?' act':'')+'" id="tk-'+key+'"><input type="checkbox" data-pk="'+key+'"'+(ck?' checked':'')+'><span><small>Jam ke-'+k+(k===1?' (wajib)':'')+(ac?' · sedang dikerjakan':'')+'</small><br>'+d[k]+'</span></label>';
       if(on)out+='<div class="tkb">'+(ck?'<span class="muted" style="align-self:center">✓ Selesai</span><button class="btn" data-start="'+key+'" type="button">Ulangi</button>':'<button class="btn pri" data-start="'+key+'" type="button">'+(ac?'Lanjutkan':'Mulai')+'</button><button class="btn" data-fin="'+key+'" type="button">Selesai ✓</button>')+'</div>';
     }
-    out+='</div>';
+    out+='</details>';
   });
   box.innerHTML=out;
   var pct=tot?Math.round(dn/tot*100):0;
@@ -1747,7 +1790,7 @@ function finishTask(d,k,go){
   toast(PRAISE[Math.floor(Math.random()*PRAISE.length)]+(pStreak()>1?' Rangkaian '+pStreak()+' hari.':''));
   actRender();
   if(go){
-    var nx=pNext();
+    var nx=pNext();if(nx)pOpen[nx.d]=true;
     if(location.hash!=='#rencana')location.hash='rencana';else renderPlan();
     setTimeout(function(){var e=nx&&document.getElementById('tk-'+nx.d+'-'+nx.k);if(e&&e.scrollIntoView){try{e.scrollIntoView({block:'center'});}catch(x){}}},60);
   }else{renderPlan();renderNext();}
